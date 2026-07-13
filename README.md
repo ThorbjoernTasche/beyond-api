@@ -53,9 +53,8 @@ can be slower while Bun opens the initial PostgreSQL connection.
 | `bun run db:generate` | Generate Drizzle migrations after schema changes |
 | `bun run db:migrate` | Apply Drizzle migrations |
 
-There are no domain tables or migrations in the initial scaffold. Add table
-definitions to `apps/api-gateway/src/db/schema.ts`, then run
-`bun run db:generate` and `bun run db:migrate`.
+The shared user schema and CRUD model live in `packages/user`. Add future table
+definitions there, then run `bun run db:generate` and `bun run db:migrate`.
 
 ## Structure
 
@@ -69,6 +68,9 @@ definitions to `apps/api-gateway/src/db/schema.ts`, then run
 │       │   ├── app.ts
 │       │   └── index.ts
 │       └── drizzle.config.ts
+├── packages/
+│   └── user/
+│       └── src/
 ├── compose.yaml
 └── package.json
 ```
