@@ -1,0 +1,18 @@
+{
+  "name": "beyond-api",
+  "private": true,
+  "packageManager": "bun@1.3.14",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun run --filter api-gateway dev",
+    "start": "bun run --filter api-gateway start",
+    "test": "bun run --filter '*' test",
+    "typecheck": "bun run --filter '*' typecheck",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:generate": "bun run --filter api-gateway db:generate",
+    "db:migrate": "bun run --filter api-gateway db:migrate"
+  }
+}
